@@ -96,9 +96,9 @@ The front page reads the protocol through `design/protocol.mjs`.
 * The grammar view gets its words from `design/front/grammar.json`. The build checks
   the laws they name and the refusal codes the vectors pin. The recipe in
   `design/front/walk.json` tells the story of `vectors/scenario/01-decision`.
-  `design/grammar/render.mjs` checks its records and steps against that vector.
-  The law chips still read the names cited in `design/grammar/words.json` and
-  `design/grammar/walk.json`. The law join reads its layers from `words.json`.
+  `design/front/scenario.mjs` checks its records and steps against that vector.
+  The law chips quote the laws those two files cite. The law join reads its
+  layers from `grammar.json`.
 * In `design/laws/`, `laws.json` gives each law a sentence, shape and reader question.
   `join.mjs` joins the protocol rows to theorem statements, vectors and proof dependencies.
   The build refuses a missing sentence, an unanswered question, an unresolved theorem or

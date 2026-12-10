@@ -7,9 +7,8 @@ import { plain } from "../laws/shapes.mjs";
 
 function grammarChips(root, { data, keyOf, nameOf }, extraNames) {
   const read = (path) => JSON.parse(readFileSync(join(root, "design", path), "utf8"));
-  const { nouns, verbs } = read("grammar/words.json");
-  const { steps } = read("grammar/walk.json");
-  const names = new Set([...nouns, ...verbs, ...steps].flatMap((entry) => entry.laws).concat(extraNames));
+  const { nouns, verbs } = read("front/grammar.json");
+  const names = new Set([...nouns, ...verbs].flatMap((entry) => entry.laws).concat(extraNames));
   // A popover takes plain text. Keep the exponent legible when dropping its HTML.
   const exponent = (_, n) => /^\d+$/.test(n) ? n.replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]) : "^" + n;
   return Object.fromEntries([...names].map((name) => {

@@ -32,7 +32,7 @@ export function joinLaws(root) {
   const { rows, notes } = lawTable(root);
   const files = vectorFiles(root);
   const graph = proofs(root);
-  const layers = JSON.parse(readFileSync(join(root, "design", "grammar", "words.json"), "utf8")).layers.map((l) => l.name);
+  const layers = JSON.parse(readFileSync(join(root, "design", "front", "grammar.json"), "utf8")).layers.map((l) => l.name);
   const fail = (msg) => { throw new Error(`laws: ${msg}`); };
 
   // Every row of laws.md has a sentence here, and nothing here lacks a row.
