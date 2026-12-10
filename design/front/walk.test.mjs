@@ -4,8 +4,8 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { walkOf } from "../grammar/render.mjs";
 import { frontData } from "./render.mjs";
+import { walkOf } from "./scenario.mjs";
 import { readWalk } from "./walk.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -30,10 +30,10 @@ function withMutation(t, path, edit) {
 }
 
 test("the recipe retells the vector with its own writers and text", () => {
-  const old = read("design/grammar/walk.json");
-  const scenario = walkOf(root, old);
+  // What the vector says, read with the recipe's layout and step names only.
+  const layout = story.records.map(({ text, ...card }) => card);
+  const scenario = walkOf(root, { vector: story.vector, records: layout, steps: story.steps });
   const { WALK, WALK_TEXT, STEP_LAWS, SENTENCE } = readWalk(root);
-  assert.equal(story.vector, old.vector);
   assert.deepEqual(Object.keys(WALK.records), Object.keys(scenario.records));
   for (const { label, text } of story.records) {
     const { who, body, erases, ...shared } = scenario.records[label];
@@ -44,7 +44,7 @@ test("the recipe retells the vector with its own writers and text", () => {
   }
   for (const [i, step] of WALK.steps.entries()) {
     const expected = scenario.steps[i];
-    assert.equal(step.key, old.steps[i].name);
+    assert.equal(step.key, story.steps[i].name);
     for (const key of ["shown", "heads", "count", "orders"])
       assert.deepEqual(step[key], expected[key], `${step.key} ${key}`);
     for (const key of ["erased", "withheld"])

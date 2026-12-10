@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { walkOf } from "../grammar/render.mjs";
 import { lawTable, vectorFiles } from "../protocol.mjs";
+import { walkOf } from "./scenario.mjs";
 
 const fail = (why) => { throw new Error(`front walk: ${why}`); };
 

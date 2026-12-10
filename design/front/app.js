@@ -33,7 +33,7 @@ const DEC_EDGES = /*data:DEC_EDGES*/;
 
 
 
-// Copied from design/grammar/words.json and the built page's WALK (vectors/scenario/01-decision).
+// From design/front/grammar.json and the built page's WALK (vectors/scenario/01-decision).
 
 const REFUSALS = /*data:REFUSALS*/;
 

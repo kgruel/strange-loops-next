@@ -41,8 +41,8 @@ test("each source law appears once, under the question it answers", () => {
 });
 
 test("grammar chips quote their law and link to the grammar page's target", () => {
-  const { nouns, verbs } = read("design/grammar/words.json");
-  const { steps } = read("design/grammar/walk.json");
+  const { nouns, verbs } = read("design/front/grammar.json");
+  const { steps } = read("design/front/walk.json");
   const cited = new Set([...nouns, ...verbs, ...steps].flatMap((entry) => entry.laws));
   assert.deepEqual(Object.keys(chips).sort(), [...cited].sort());
   for (const [name, [id, shape, text]] of Object.entries(chips)) {
