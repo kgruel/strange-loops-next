@@ -8,7 +8,8 @@ name: release
 # publishing anything; a draft's tag is not created until it is published.
 #
 # The tag must be the version in rust/cli/Cargo.toml, so that the release's
-# name is what `loops --version` prints. A suffix after a hyphen is allowed
+# name is the version `loops --version` prints; the binary must also name the
+# commit this run checked out. A suffix after a hyphen is allowed
 # (v0.1.1-dryrun).
 on:
   push:
@@ -115,7 +116,7 @@ jobs:
           printed=$("rust/target/$TARGET/release/loops" --version)
           echo "$printed"
           version=${TAG#v}
-          test "$printed" = "strange-loops-next ${version%%-*}"
+          test "$printed" = "strange-loops-next ${version%%-*} (${GITHUB_SHA:0:12})"
       - name: Package and attach
         env:
           GH_TOKEN: ${{ github.token }}

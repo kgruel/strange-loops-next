@@ -24,7 +24,7 @@ loops emit <kind> [field=text | field:=json]... ["message"]
 loops emit - [--fill [--base <tick-id>] [--base-id <id>]...]
                                     read one JSONL changeset from stdin
                                     --fill applies the single-emit filler to each line
-loops --version                     print the strange-loops-next version
+loops --version                     print the version and build commit when available
 loops ls [--plain]                  list kinds and their record counts
 loops ls [--things | <prefix>] [--fields a,b,c] [--plain]
                                     list things or project their live fields
@@ -495,7 +495,7 @@ Every verb that reads the store says when either happened (choice 18).
       supply it is `unknown`. Multiple live setters for a declared or
       observed name give `conflict`, even if they wrote the same text.
       In each of those three cases the object has only its `state`.
-    - `--version` prints `strange-loops-next` and the Cargo package version.
+    - `--version` prints `strange-loops-next` and the Cargo package version, followed by the build id in parentheses when available.
       It needs neither a store nor a key.
 
     For example, emit `task --of task:kiln name=Kiln`, then
