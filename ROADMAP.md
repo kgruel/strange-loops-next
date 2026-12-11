@@ -12,7 +12,7 @@ What is next, in order. This file holds no history and no open questions.
 - **Step 4 (ticks) is done.** Kyle closed it on 2026-11-22: `loops tick <spec>` writes a tick, `loops tick --check <id>` checks one, and a tick written on one machine checks `same` on a second. A tick can cover a cut, by time or by ids, and a write can state a tick as its base. Boundaries, markers and the runner were never part of the step and are not built.
 - **Lean (the model) and Rust agree on every vector; the JavaScript on every vector from before ticks** (649 files). From ticks on, a piece is built in Lean and Rust; the JavaScript is frozen at what it has, as a trial for step 4 (ruled 2026-11-21). Kyle ruled on 2026-11-23 that it stays frozen, as the rule ([W3b](notes/2026-11-21-order-of-work.md#w3b-the-frozen-javascript-after-ticks)).
 - **One outside user:** rex-tools, a chat room over the `loops` CLI. It found a slow read path (fixed 2026-11-21) and a gap in `--values` (fixed the same day).
-- **The old Python `loops` is still first on `PATH`** on Kyle's machine, and his day-to-day stores are still the old ones.
+- **`loops` is first on `PATH` on the workbench** (2026-11-23), and the six homelab stores are cut over to it. Kyle's Mac is left for later.
 
 The evidence and its counts are kept where they are made: [the law index](design/laws/laws.json), [vectors](vectors/README.md), [the fuzz report](interop/fuzz/REPORT.md), [the mutation report](model/mutate/REPORT.md) and [Rust boundaries](rust/GAPS.md). The changelog entry of 2026-11-21 has them as they stood on that day.
 
