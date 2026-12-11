@@ -43,13 +43,13 @@ Standing, ticks, sync, budget tooling and the repo's own `.loops/` decision stor
 Download the archive for your machine and its `.sha256` file, check one against the other, unpack it and put `loops` on your PATH:
 
 ```sh
-shasum -a 256 -c loops-v0.1.1-aarch64-apple-darwin.tar.gz.sha256
-tar -xzf loops-v0.1.1-aarch64-apple-darwin.tar.gz
-install loops-v0.1.1-aarch64-apple-darwin/loops ~/.local/bin/loops
+shasum -a 256 -c loops-v0.1.2-aarch64-apple-darwin.tar.gz.sha256
+tar -xzf loops-v0.1.2-aarch64-apple-darwin.tar.gz
+install loops-v0.1.2-aarch64-apple-darwin/loops ~/.local/bin/loops
 loops --version
 ```
 
-A release's name is the version `loops --version` prints. The record format is not frozen yet, so read [CHANGELOG.md](CHANGELOG.md) before moving a store to a newer release.
+`loops --version` prints the release's version and, in parentheses, the commit it was built from: `strange-loops-next 0.1.2 (<12 hex digits>)`. A build from a checkout with changes says ` modified` after the commit, and a build with no git checkout prints the version alone. The record format is not frozen yet, so read [CHANGELOG.md](CHANGELOG.md) before moving a store to a newer release.
 
 **From source,** with the Rust release `rust/rust-toolchain.toml` names: `cargo install --locked --path rust/cli`.
 

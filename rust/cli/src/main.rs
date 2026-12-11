@@ -100,7 +100,7 @@ usage: loops [-C <dir>] <verb> ...
   emit - [--fill [--base <tick-id>] [--base-id <id>]...]
                                 read one JSONL changeset from stdin
                                 --fill uses one base plus earlier prepared lines
-  --version                     print the strange-loops-next version
+  --version                     print the version and build commit when available
   ls [--plain]                  list kinds and their record counts
   ls [--things | <prefix>] [--fields a,b,c] [--plain]
                                 list things by literal prefix or project their live fields
@@ -1245,7 +1245,11 @@ fn run(args: &[String]) -> Result<(), Fail> {
         "tick" => tick(&ctx, rest),
         "erase" => erase(&ctx, rest),
         "--version" if rest.is_empty() => {
-            say(concat!("strange-loops-next ", env!("CARGO_PKG_VERSION")))
+            let version = concat!("strange-loops-next ", env!("CARGO_PKG_VERSION"));
+            match option_env!("LOOPS_BUILD_COMMIT").filter(|id| !id.is_empty()) {
+                Some(id) => say(&format!("{version} ({id})")),
+                None => say(version),
+            }
         }
         "ls" => ls::run(&ctx, rest, format),
         "of" => of(&ctx, rest, format),

@@ -7,6 +7,21 @@ Each date starts with a short list. Under it is the record as it was written at 
 Since Kyle's ruling of 2026-11-21 (W7), only a choice that changes a record's bytes or id, a result's bytes or hash, a refusal code, or what a spec answers comes to him, through [DECISIONS.md](DECISIONS.md). Every other implementer choice is written here and stands unless he objects.
 The record starts where the old roadmap's did. For anything earlier, and for every merge, see `git log`.
 
+## 2026-12-11
+
+In brief:
+- **`loops --version` names the commit it was built from.** Release 0.1.2. Two builds of one version could not be told apart, and a machine's `loops` is refreshed from releases and from source. The line is now `strange-loops-next 0.1.2 (<12 hex digits>)`.
+
+### The commit in `--version`
+
+- **The line.** `strange-loops-next <version> (<commit>)`. A build from a checkout whose tracked files differ from the commit prints `(<commit> modified)`. A build with no git checkout, or with no `git`, prints `strange-loops-next <version>` as before. Still one line, outside a store and with no key.
+- **How.** `rust/cli/build.rs` asks git at build time and passes the answer to the crate. `LOOPS_BUILD_COMMIT`, set at build time, replaces git's answer, for a build from an archive. It uses the standard library only. A later commit or an edit to a tracked file is picked up by an ordinary build; an edit that keeps a file's timestamp can be missed.
+- **The checks follow.** The walk compares the whole line, and where git answers in the checkout it requires the commit to be there. The release workflow requires the commit the run checked out, and `tools/release.sh verify` requires the tag's commit.
+- **Anything that compared the whole line with `strange-loops-next <version>` must now read the first two words,** or expect the commit. Nothing in this repository did but the three checks above.
+- **`loops-cli` goes from 0.1.1 to 0.1.2.**
+
+**Implementer choices; they stand under W7 unless Kyle objects:** twelve hex digits; the word `modified` and not a mark; the commit in parentheses after the version, so the first two words are what they were; no date in the line. Built by a Codex worker from a brief and reviewed here. The worker stopped on an error in the brief (a test in the same package does see the build script's value) and was right.
+
 ## 2026-11-27
 
 In brief:

@@ -111,7 +111,9 @@ verify)
   gh release download "$tag" --repo "$repo" --dir "$dir" --pattern "$name.tar.gz*"
   (cd "$dir" && shasum -a 256 -c "$name.tar.gz.sha256" && tar -xzf "$name.tar.gz")
   printed=$("$dir/$name/loops" --version)
-  [ "$printed" = "strange-loops-next ${tag#v}" ] || die "the binary prints: $printed"
+  commit=$(git rev-parse -q --verify --short=12 "$tag^{commit}") ||
+    die "$tag is not in this clone: git fetch $PUBLIC tag $tag"
+  [ "$printed" = "strange-loops-next ${tag#v} ($commit)" ] || die "the binary prints: $printed"
   echo "$tag is published: https://github.com/$repo/releases/tag/$tag"
   echo "checked here: $name.tar.gz matches its checksum and prints \"$printed\""
   ;;

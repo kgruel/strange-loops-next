@@ -3709,10 +3709,22 @@ fn ls_answers_from_checked_lines_then_reports_an_unclean_store() {
 #[test]
 fn version_identifies_the_binary_outside_a_store_without_a_key() {
     let outside = Store::scratch("ls-version");
-    assert_eq!(
-        outside.ok(&["--version"]),
-        concat!("strange-loops-next ", env!("CARGO_PKG_VERSION"))
-    );
+    let id = option_env!("LOOPS_BUILD_COMMIT").filter(|id| !id.is_empty());
+    if let Some(head) = Command::new("git")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
+        .args(["rev-parse", "--short=12", "HEAD"])
+        .output()
+        .ok()
+        .filter(|out| out.status.success())
+    {
+        let commit = std::str::from_utf8(&head.stdout).expect("hex commit");
+        assert!(id.is_some_and(|id| id.starts_with(commit.trim_end())));
+    }
+    let version = concat!("strange-loops-next ", env!("CARGO_PKG_VERSION"));
+    let suffix = id.map(|id| format!(" ({id})")).unwrap_or_default();
+    let out = outside.run(&["--version"], "");
+    assert!(out.status.success());
+    assert_eq!(out.stdout, format!("{version}{suffix}\n").as_bytes());
     assert!(!outside.dir.join("device-key").exists());
     assert_eq!(
         outside.ok(&["--help"]).lines().next(),

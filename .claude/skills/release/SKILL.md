@@ -42,7 +42,7 @@ Kyle's standing leave (2026-11-25): a release follows each merge that changes th
    tools/release.sh verify
    ```
 
-   It waits for the workflow run, requires the release to be published with eight files, downloads this machine's archive, checks it against its SHA-256 and requires the binary to print the release's version. The run takes about three minutes. Run it in the background if you have other work.
+   It waits for the workflow run, requires the release to be published with eight files, downloads this machine's archive, checks it against its SHA-256 and requires the binary to print the release's version and the tag's commit. The run takes about three minutes. Run it in the background if you have other work.
 
 5. **Record and tell.** Add one line to `CHANGELOG.md` under the day's date, in the same merge request as the bump where you can, naming the version and what a user gets. Tell Kyle the version, the link and what changed.
 
