@@ -7,6 +7,22 @@ Each date starts with a short list. Under it is the record as it was written at 
 Since Kyle's ruling of 2026-11-21 (W7), only a choice that changes a record's bytes or id, a result's bytes or hash, a refusal code, or what a spec answers comes to him, through [DECISIONS.md](DECISIONS.md). Every other implementer choice is written here and stands unless he objects.
 The record starts where the old roadmap's did. For anything earlier, and for every merge, see `git log`.
 
+## 2026-12-13
+
+In brief:
+- **The `every_write` stop no longer offers a join as a way out.** Release 0.1.3. Its message listed `--sets-nothing` among the ways to get past it. On a kind read by heads such a join is an empty head, which the guide warned of and the message did not (the entry of 2026-11-25 on the guide's second walk noted it). The message now says the join is let through and what it is.
+
+### The stop's message
+
+- **Before:** `… State each field on this write, use --sets-nothing for a join with no payload fields, or use emit - for an exception.`
+- **Now:** `… State each field on this write, or use emit - for an exception. A join made with --sets-nothing is let through, but it sets no field: read by heads it is an empty record.`
+- **Nothing else changes.** What stops and what passes is as ruled on 2026-11-25: an explicit `--sets-nothing` is still exempt, the exit code is still 2, and no accepted command signs different bytes. Only the words after the list of fields differ.
+- **The guide follows.** The output in "Whole, every time" was run again on the new build and recorded in `design/front/fixtures/guide-runs.txt`; the paragraph that told the reader not to take the message's first way out now points at the message's own last sentence.
+- **Checked here:** the stop run on the new build in a store made from the guide's description of the book; then the join itself, which was accepted and left the passage with one head and no headline.
+- **`loops-cli` goes from 0.1.2 to 0.1.3.**
+
+**Implementer choice; it stands under W7 unless Kyle objects:** the wording. The command does not know whether a kind is read by heads, so the sentence is said for every kind and states the condition. Made in a timed session with nobody at the keyboard.
+
 ## 2026-12-11
 
 In brief:
