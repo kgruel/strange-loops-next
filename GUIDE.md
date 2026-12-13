@@ -1528,7 +1528,7 @@ The first passage is finished. The short way to say so is stopped:
 
 ```console
 $ loops --in book emit passage slug=a-kiln-from-a-school status=final
-emit passage slug=a-kiln-from-a-school status=final: missing every_write fields ["title","chapter","seq","text"]. State each field on this write, use --sets-nothing for a join with no payload fields, or use emit - for an exception.
+emit passage slug=a-kiln-from-a-school status=final: missing every_write fields ["title","chapter","seq","text"]. State each field on this write, or use emit - for an exception. A join made with --sets-nothing is let through, but it sets no field: read by heads it is an empty record.
 ```
 
 <!-- guide:book null -->
@@ -1556,7 +1556,7 @@ Not written: a record with only status=final is a head with no title, chapter or
 
 <!-- guide:end -->
 
-For the same reason, don't take the first way out that the message offers. A join made with `--sets-nothing` is a record with nothing in it. Read by heads it is an empty passage, and since it has no status it isn't cut, so it prints. Settle two heads of such a kind with a whole write, as above.
+For the same reason, a join is no way out, as the message's last sentence says. A join made with `--sets-nothing` is a record with nothing in it. Read by heads it is an empty passage, and since it has no status it isn't cut, so it prints. Settle two heads of such a kind with a whole write, as above.
 
 The second chapter is cut, whole as well:
 

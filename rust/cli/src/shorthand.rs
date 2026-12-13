@@ -200,7 +200,7 @@ pub(crate) fn check_write(
                     .collect::<Vec<_>>()
                     .join(" ");
                 return Err(usage(format!(
-                    "emit {typed}: missing every_write fields {}. State each field on this write, use --sets-nothing for a join with no payload fields, or use emit - for an exception.",
+                    "emit {typed}: missing every_write fields {}. State each field on this write, or use emit - for an exception. A join made with --sets-nothing is let through, but it sets no field: read by heads it is an empty record.",
                     names(missing)
                 )));
             }

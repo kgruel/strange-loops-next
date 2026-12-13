@@ -1,4 +1,5 @@
 Commands and outputs of runs made with loops 0.1.1, as the guide recorded them (GUIDE.md at e778315).
+One output was run again on loops 0.1.3, which reworded it: the every_write stop in the book walk ("Whole, every time").
 The guide test requires each of the guide's code blocks to be found here.
 
 GUIDE.md:24
@@ -679,7 +680,7 @@ loops --in book emit passage slug=the-cracked-shelf --whole \
 GUIDE.md:1135
 ```
 $ loops --in book emit passage slug=a-kiln-from-a-school status=final
-emit passage slug=a-kiln-from-a-school status=final: missing every_write fields ["title","chapter","seq","text"]. State each field on this write, use --sets-nothing for a join with no payload fields, or use emit - for an exception.
+emit passage slug=a-kiln-from-a-school status=final: missing every_write fields ["title","chapter","seq","text"]. State each field on this write, or use emit - for an exception. A join made with --sets-nothing is let through, but it sets no field: read by heads it is an empty record.
 ```
 
 GUIDE.md:1142
