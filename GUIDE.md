@@ -743,7 +743,7 @@ head  r:ms1a8oju9jutpjlg9vvqejbnjgpukgov0mjg3s45c104emp3kl7g
   occurred  —
 ```
 
-Add `--setters` to ask which write gave the kiln its status, and what that write cited. It prints the same, then the records behind the values. Each `live` block is one record, the fields it is the live setter of, and its own payload.
+Add `--setters` to ask which write gave the kiln its status, and what that write cited: `loops --in workshop of kiln:east --setters --plain`. It prints the same, then the records behind the values. Each `live` block is one record, the fields it is the live setter of, and its own payload.
 
 <!-- guide:more -->
 

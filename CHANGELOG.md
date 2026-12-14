@@ -7,6 +7,15 @@ Each date starts with a short list. Under it is the record as it was written at 
 Since Kyle's ruling of 2026-11-21 (W7), only a choice that changes a record's bytes or id, a result's bytes or hash, a refusal code, or what a spec answers comes to him, through [DECISIONS.md](DECISIONS.md). Every other implementer choice is written here and stands unless he objects.
 The record starts where the old roadmap's did. For anything earlier, and for every merge, see `git log`.
 
+## 2026-12-14
+
+In brief:
+- **The guide prints the whole `--setters` command again.** When the two guides became one (2026-11-27, `636e6e1`) the sentence in "Reading" kept the flag and lost the command, so a reader had to compose `loops --in workshop of kiln:east --setters --plain` from the block above. The sentence now states it. No command, output or fixture changes.
+- **Checked here:** the guide's walk up to that point was replayed in a throwaway store on release 0.1.2 (the command is unchanged in 0.1.3). The command exited 0; its first lines were identical to `of kiln:east --plain`, and the rest was four `live` blocks with the same keys as the guide's (`name`, `evidence status`, `keeper`, `cone`). Ids differ, as they do for any key but the guide's.
+- **The other two losses from that merge that I had listed were already repaired:** the install link and the links to the protocol files are in `GUIDE.md` and on the live page.
+
+Made in a timed session with nobody at the keyboard.
+
 ## 2026-12-13
 
 In brief:
