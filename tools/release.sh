@@ -4,6 +4,7 @@
 #
 #   tools/release.sh bump [<version>]   in the merge request that changes the CLI:
 #                                       raise the crate version (next patch by default)
+#                                       and the version README.md's install lines name
 #   tools/release.sh tag                on main, after the merge has reached both copies:
 #                                       tag v<version> and push the tag to both
 #   tools/release.sh verify             wait for the release workflow, then check the
@@ -19,6 +20,7 @@ root=$(git rev-parse --show-toplevel)
 cd "$root"
 manifest=rust/cli/Cargo.toml
 lock=rust/Cargo.lock
+readme=README.md
 
 die() {
   echo "release: $*" >&2
@@ -45,6 +47,10 @@ bump)
   printf '%s' "$new" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || die "$new is not <major>.<minor>.<patch>"
   [ "$new" != "$old" ] || die "the version is already $old"
   git ls-remote --exit-code "$PUBLIC" "refs/tags/v$new" >/dev/null 2>&1 && die "v$new is already released"
+  # Looked for before anything is edited, so a refusal leaves the tree as it was.
+  olddots=$(printf '%s' "$old" | sed 's/\./\\./g')
+  grep -q "loops-v$olddots-" "$readme" || die "$readme has no install line naming loops-v$old"
+  grep -q "strange-loops-next $olddots " "$readme" || die "$readme has no --version line naming $old"
   # The crate's own version line, and its entry in the lock file.
   sed -i.bak "s/^version = \"$old\"\$/version = \"$new\"/" "$manifest" && rm "$manifest.bak"
   awk -v old="$old" -v new="$new" '
@@ -52,7 +58,14 @@ bump)
     { print; prev = $0 }' "$lock" >"$lock.new" && mv "$lock.new" "$lock"
   [ "$(version)" = "$new" ] || die "$manifest still says $(version)"
   grep -A1 '^name = "loops-cli"$' "$lock" | grep -q "^version = \"$new\"\$" || die "$lock was not updated"
-  echo "loops-cli $old -> $new. Commit both files in the merge request; add a line to CHANGELOG.md."
+  # The install lines in the README name the release's files and what --version
+  # prints. A reader copies them, so they name the release this bump leads to.
+  sed -i.bak -e "s/loops-v$olddots-/loops-v$new-/g" -e "s/strange-loops-next $olddots /strange-loops-next $new /g" "$readme" &&
+    rm "$readme.bak"
+  if grep -q -e "loops-v$olddots-" -e "strange-loops-next $olddots " "$readme"; then
+    die "$readme still names $old"
+  fi
+  echo "loops-cli $old -> $new. Commit the three files ($manifest, $lock, $readme) in the merge request; add a line to CHANGELOG.md."
   ;;
 tag)
   [ "$(git rev-parse --abbrev-ref HEAD)" = main ] || die "not on main"
