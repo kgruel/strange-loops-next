@@ -7,6 +7,13 @@ Each date starts with a short list. Under it is the record as it was written at 
 Since Kyle's ruling of 2026-11-21 (W7), only a choice that changes a record's bytes or id, a result's bytes or hash, a refusal code, or what a spec answers comes to him, through [DECISIONS.md](DECISIONS.md). Every other implementer choice is written here and stands unless he objects.
 The record starts where the old roadmap's did. For anything earlier, and for every merge, see `git log`.
 
+## 2026-12-16
+
+In brief:
+- **The README's install lines name the current release again, and `tools/release.sh bump` now keeps them so.** Since release 0.1.3 (2026-12-13) the README told a reader to download the archive for their machine and then gave commands naming `loops-v0.1.2-…` files, so a reader who took the newest release and copied the lines was told there was no such file. The lines and the sample `--version` output now say 0.1.3. `bump` rewrites both with the crate version, looks for them before it edits anything, and refuses when the README does not name the version it is leaving. No change to the `loops` command, so no release.
+- **Checked here:** release 0.1.3's Linux x86-64 archive was downloaded, checked against its `.sha256` and run (`strange-loops-next 0.1.3 (2859aafe2561)`), by the README's lines with that machine's archive name. In a scratch clone, `bump` took the three files from 0.1.3 to 0.1.4; with a README still naming 0.1.2 it refused and left the tree as it was.
+- **Left as it is:** `GUIDE.md` says its runs were made on release 0.1.1, which is what `design/front/fixtures/guide-runs.txt` records (one output rerun on 0.1.3). That is a statement of when the commands were run, not an instruction to copy.
+
 ## 2026-12-14
 
 In brief:
